@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fun With Coding</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial;
+            background-color: #f0f3ff;
+            color: #222;
+        }
+
+        header {
+            background-color: #292b75;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        header h1 {
+            font-size: 35px;
+        }
+
+        .container {
+            width: 85%;
+            margin: 30px auto;
+        }
+
+        .card {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px #0002;
+        }
+
+        h2 {
+            color: #292b75;
+        }
+
+        input {
+            padding: 12px;
+            width: 80%;
+            max-width: 300px;
+            border: 1px solid gray;
+            border-radius: 5px;
+            margin: 8px;
+        }
+
+        button {
+            background-color: #5856d6;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background-color: #292b75;
+        }
+
+        .result {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 15px;
+            color: #13856e;
+        }
+
+        footer {
+            background-color: #292b75;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <h1>Welcome to Fun With Coding!</h1>
+
+        <p>Learn Coding Through Fun Activities</p>
+
+        <p>HTML + CSS + JavaScript</p>
+
+    </header>
+
+
+    <div class="container">
+
+
+        <!-- Activity 1 -->
+
+        <div class="card">
+
+            <h2>1. Welcome Message</h2>
+
+            <p>Enter your name and get a welcome message.</p>
+
+            <input type="text" id="name"
+            placeholder="Enter your name">
+
+            <br>
+
+            <button onclick="welcome()">
+                Click Here
+            </button>
+
+            <p class="result" id="welcomeResult"></p>
+
+        </div>
+
+
+        <!-- Activity 2 -->
+
+        <div class="card">
+
+            <h2>2. Simple Calculator</h2>
+
+            <p>Enter two numbers to calculate their sum.</p>
+
+            <input type="number" id="num1"
+            placeholder="First Number">
+
+            <br>
+
+            <input type="number" id="num2"
+            placeholder="Second Number">
+
+            <br>
+
+            <button onclick="addition()">+</button>
+
+            <button onclick="subtraction()">-</button>
+
+            <button onclick="multiplication()">*</button>
+
+            <button onclick="division()">/</button>
+
+            <p class="result" id="calcResult"></p>
+
+        </div>
+
+
+        <!-- Activity 3 -->
+
+        <div class="card">
+
+            <h2>3. Color Changer</h2>
+
+            <p>Choose your favourite background color.</p>
+
+            <button onclick="changeColor('lightblue')">
+                Blue
+            </button>
+
+            <button onclick="changeColor('lightgreen')">
+                Green
+            </button>
+
+            <button onclick="changeColor('pink')">
+                Pink
+            </button>
+
+            <button onclick="changeColor('white')">
+                Reset
+            </button>
+
+            <p>Try different colors!</p>
+
+        </div>
+
+
+        <!-- Activity 4 -->
+
+        <div class="card">
+
+            <h2>4. Age Checker</h2>
+
+            <p>Enter your age to check eligibility.</p>
+
+            <input type="number" id="age"
+            placeholder="Enter your age">
+
+            <br>
+
+            <button onclick="checkAge()">
+                Check Age
+            </button>
+
+            <p class="result" id="ageResult"></p>
+
+        </div>
+
+
+        <!-- Activity 5 -->
+
+        <div class="card">
+
+            <h2>5. Number Guessing Game</h2>
+
+            <p>Guess a number between 1 and 10.</p>
+
+            <input type="number" id="guess"
+            placeholder="Enter your guess"
+            min="1" max="10">
+
+            <br>
+
+            <button onclick="guessNumber()">
+                Check Guess
+            </button>
+
+            <p class="result" id="guessResult"></p>
+
+            <button onclick="newGame()">
+                New Game
+            </button>
+
+        </div>
+
+
+        <!-- Activity 6 -->
+
+        <div class="card">
+
+            <h2>6. Marks and Percentage Calculator</h2>
+
+            <p>Enter marks of five subjects (out of 100).</p>
+
+            <input type="number" id="m1"
+            placeholder="Subject 1">
+
+            <br>
+
+            <input type="number" id="m2"
+            placeholder="Subject 2">
+
+            <br>
+
+            <input type="number" id="m3"
+            placeholder="Subject 3">
+
+            <br>
+
+            <input type="number" id="m4"
+            placeholder="Subject 4">
+
+            <br>
+
+            <input type="number" id="m5"
+            placeholder="Subject 5">
+
+            <br>
+
+            <button onclick="calculateMarks()">
+                Calculate Result
+            </button>
+
+            <p class="result" id="marksResult"></p>
+
+        </div>
+
+    </div>
+
+
+    <footer>
+
+        <h3>Fun With Coding</h3>
+
+        <p>Practice Today, Become a Programmer Tomorrow!</p>
+
+    </footer>
+
+
+    <script>
+
+        // Activity 1: Welcome Message
+
+        function welcome() {
+
+            let name = document.getElementById("name").value;
+
+            if(name == "") {
+
+                document.getElementById("welcomeResult").innerHTML =
+                "Please enter your name!";
+
+            }
+
+            else {
+
+                alert("Welcome " + name + "!");
+
+            }
+
+        }
+
+
+        // Activity 2: Calculator
+
+        function addition() {
+
+            let a = Number(document.getElementById("num1").value);
+
+            let b = Number(document.getElementById("num2").value);
+
+            document.getElementById("calcResult").innerHTML =
+            "Addition = " + (a + b);
+
+        }
+
+
+        function subtraction() {
+
+            let a = Number(document.getElementById("num1").value);
+
+            let b = Number(document.getElementById("num2").value);
+
+            document.getElementById("calcResult").innerHTML =
+            "Subtraction = " + (a - b);
+
+        }
+
+
+        function multiplication() {
+
+            let a = Number(document.getElementById("num1").value);
+
+            let b = Number(document.getElementById("num2").value);
+
+            document.getElementById("calcResult").innerHTML =
+            "Multiplication = " + (a * b);
+
+        }
+
+
+        function division() {
+
+            let a = Number(document.getElementById("num1").value);
+
+            let b = Number(document.getElementById("num2").value);
+
+            if(b == 0) {
+
+                document.getElementById("calcResult").innerHTML =
+                "Cannot divide by zero!";
+
+            }
+
+            else {
+
+                document.getElementById("calcResult").innerHTML =
+                "Division = " + (a / b);
+
+            }
+
+        }
+
+
+        // Activity 3: Color Changer
+
+        function changeColor(color) {
+
+            document.body.style.backgroundColor = color;
+
+        }
+
+
+        // Activity 4: Age Checker
+
+        function checkAge() {
+
+            let age = Number(document.getElementById("age").value);
+
+            if(age >= 18) {
+
+                document.getElementById("ageResult").innerHTML =
+                "You are eligible!";
+
+            }
+
+            else if(age > 0) {
+
+                document.getElementById("ageResult").innerHTML =
+                "You are not eligible yet!";
+
+            }
+
+            else {
+
+                document.getElementById("ageResult").innerHTML =
+                "Please enter a valid age!";
+
+            }
+
+        }
+
+
+        // Activity 5: Number Guessing Game
+
+        let secretNumber = Math.floor(Math.random() * 10) + 1;
+
+        function guessNumber() {
+
+            let guess = Number(document.getElementById("guess").value);
+
+            if(guess < 1 || guess > 10) {
+
+                document.getElementById("guessResult").innerHTML =
+                "Enter a number between 1 and 10!";
+
+            }
+
+            else if(guess == secretNumber) {
+
+                document.getElementById("guessResult").innerHTML =
+                "Congratulations! Correct Guess!";
+
+            }
+
+            else if(guess < secretNumber) {
+
+                document.getElementById("guessResult").innerHTML =
+                "Too Low! Try Again.";
+
+            }
+
+            else {
+
+                document.getElementById("guessResult").innerHTML =
+                "Too High! Try Again.";
+
+            }
+
+        }
+
+
+        function newGame() {
+
+            secretNumber = Math.floor(Math.random() * 10) + 1;
+
+            document.getElementById("guess").value = "";
+
+            document.getElementById("guessResult").innerHTML =
+            "New Game Started! Guess Again.";
+
+        }
+
+
+        // Activity 6: Marks Calculator
+
+        function calculateMarks() {
+
+            let a = Number(document.getElementById("m1").value);
+
+            let b = Number(document.getElementById("m2").value);
+
+            let c = Number(document.getElementById("m3").value);
+
+            let d = Number(document.getElementById("m4").value);
+
+            let e = Number(document.getElementById("m5").value);
+
+            if(a < 0 || a > 100 ||
+               b < 0 || b > 100 ||
+               c < 0 || c > 100 ||
+               d < 0 || d > 100 ||
+               e < 0 || e > 100 ||
+               document.getElementById("m1").value == "" ||
+               document.getElementById("m2").value == "" ||
+               document.getElementById("m3").value == "" ||
+               document.getElementById("m4").value == "" ||
+               document.getElementById("m5").value == "") {
+
+                document.getElementById("marksResult").innerHTML =
+                "Enter valid marks in all subjects (0-100)!";
+
+            }
+
+            else {
+
+                let total = a + b + c + d + e;
+
+                let percentage = total / 5;
+
+                document.getElementById("marksResult").innerHTML =
+                "Total Marks = " + total +
+                "<br>Percentage = " + percentage + "%";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
